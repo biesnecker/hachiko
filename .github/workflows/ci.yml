@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - run: uv build
       - run: uvx twine check --strict dist/*
       - uses: actions/upload-artifact@v7
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       # tests/typing_usage.py uses the public API like a typed downstream
       # project would, so broken or missing hints fail here.
       - run: uv run --python 3.14 --with mypy mypy --strict hachiko tests/typing_usage.py
@@ -52,7 +52,7 @@ jobs:
           - { os: macos-latest, python: "3.14" }
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - run: uv run --python ${{ matrix.python }} pytest -v
 
   # The newest watchdog for a given Python is covered above; this pins the
@@ -73,7 +73,7 @@ jobs:
           - { os: macos-latest, python: "3.8", watchdog: "2.1.6" }
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: astral-sh/setup-uv@v10.4.0
       - run: uv venv --python ${{ matrix.python }}
       - run: uv pip install . "pytest>=7" "watchdog==${{ matrix.watchdog }}"
       - run: uv run --no-project pytest -v
